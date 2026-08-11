@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glassmorphism Button Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-image: url('glass_bg.png');
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glow-color: rgba(0, 255, 255, 0.5);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #030712;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Ambient background with the generated image */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.8);
+        }
+
+        .container {
+            position: relative;
+            padding: 50px;
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .demo-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .demo-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* THE PREMIUM GLASS BUTTON */
+        .glass-btn {
+            position: relative;
+            padding: 18px 48px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+            
+            /* Glassmorphism Core */
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            
+            /* Depth & Glow (Hybrid Neumorphism feel) */
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.2), 
+                inset 0 0 1px 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.4); /* Top reflection */
+            
+            letter-spacing: 0.5px;
+            text-transform: capitalize;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Shine Reflection Element */
+        .glass-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(
+                180deg, 
+                rgba(255, 255, 255, 0.15) 0%, 
+                rgba(255, 255, 255, 0) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* Internal Glow Element */
+        .glass-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .glass-btn span {
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        /* HOVER & ACTIVE STATES */
+        .glass-btn:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 20px var(--glow-color),
+                inset 0 0 1px 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-btn:hover::after {
+            opacity: 1;
+            background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(0,255,255,0.4));
+        }
+
+        .glass-btn:active {
+            transform: translateY(-1px) scale(0.98);
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.2),
+                0 0 10px var(--glow-color);
+        }
+
+        /* Ambient Glow Behind Button */
+        .btn-glow {
+            position: absolute;
+            width: 200px;
+            height: 100px;
+            background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+            opacity: 0.3;
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .glass-btn:hover ~ .btn-glow {
+            opacity: 0.6;
+            transform: scale(1.5);
+        }
+
+        /* Decorative Background Elements */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        .c1 { width: 300px; height: 300px; background: rgba(99, 102, 241, 0.3); top: -10%; left: -5%; }
+        .c2 { width: 250px; height: 250px; background: rgba(16, 185, 129, 0.2); bottom: 10%; right: -5%; animation-delay: -5s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, 50px); }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+
+    <div class="container">
+        <div>
+            <h1 class="demo-title">Premium Glass UI</h1>
+            <p class="demo-subtitle">A futuristic button combining glassmorphism with neomorphic depth and real-time reflections.</p>
+        </div>
+        
+        <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+            <button class="glass-btn">
+                <span>Explore System</span>
+            </button>
+            <div class="btn-glow"></div>
+        </div>
+    </div>
+</body>
+</html>
