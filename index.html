@@ -985,30 +985,6 @@
             .user-profile { padding: 0.25rem; }
             .kpi-value { font-size: 1.5rem !important; }
         }
-            cursor: pointer;
-            font-size: 0.8rem;
-            transition: var(--transition);
-        }
-
-        .role-chip.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: var(--bg-hover);
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-
-        .role-chip.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
 
         /* Animation */
         .fade-in {
@@ -1166,6 +1142,32 @@
             border-color: var(--warning) !important;
             box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15) !important;
             outline: none;
+        }
+
+        .otp-input-group {
+            display: flex;
+            gap: 0.7rem;
+            justify-content: center;
+            margin-top: 0.35rem;
+        }
+
+        .otp-digit {
+            width: 3rem;
+            height: 3.25rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .otp-digit:focus {
+            border-color: var(--warning);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
         }
 
         /* Fix for select dropdown white background */
@@ -1353,7 +1355,15 @@
             <div id="stepOTP" style="display: none;">
                 <div class="form-group">
                     <label class="form-label">Verification Code</label>
-                    <input type="text" class="form-control" id="loginOTP" placeholder="000000" maxlength="6" style="text-align: center; letter-spacing: 0.5rem;" onkeydown="if(event.key==='Enter') handleFinalLogin()">
+                    <div class="otp-input-group" id="loginOTPGroup" role="group" aria-label="Verification code">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 1">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 2">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 3">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 4">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 5">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 6">
+                    </div>
+                    <input type="hidden" id="loginOTP" name="otp">
                     <p style="color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 0.75rem; text-align: center;">We've sent a 6-digit code to your email.</p>
                 </div>
                 <button type="button" class="btn btn-primary" id="btnFinalLogin" style="margin-top: 2rem;" onclick="handleFinalLogin()">Login</button>
@@ -1401,7 +1411,15 @@
             <div id="regVerify" style="display: none; margin-top: 1.5rem;">
                 <div class="form-group">
                     <label class="form-label">Verification Code</label>
-                    <input type="text" class="form-control" id="regOTP" placeholder="000000" maxlength="6" style="text-align: center; letter-spacing: 0.5rem;">
+                    <div class="otp-input-group" id="regOTPGroup" role="group" aria-label="Verification code">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 1">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 2">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 3">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 4">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 5">
+                        <input class="otp-digit" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="1" aria-label="Digit 6">
+                    </div>
+                    <input type="hidden" id="regOTP" name="otp">
                 </div>
                 <button type="button" class="btn btn-primary" style="margin-top: 2rem;" onclick="handleRegisterVerify(event)">Verify & Create Account</button>
                 <div class="auth-toggle" onclick="dom('regDetails').style.display = 'block'; dom('regVerify').style.display = 'none';"><span>Back to details</span></div>
@@ -1671,7 +1689,11 @@
         });
 
         // Initial render
-        document.addEventListener('DOMContentLoaded', renderNotifications);
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNotifications();
+            setupOtpInputGroup('loginOTPGroup', 'loginOTP');
+            setupOtpInputGroup('regOTPGroup', 'regOTP');
+        });
 
         async function readFileAsDataURL(inputId) {
             const fileInput = dom(inputId);
@@ -1701,10 +1723,68 @@
             }
         }
 
+        function setupOtpInputGroup(groupId, hiddenId) {
+            const group = dom(groupId);
+            const hidden = dom(hiddenId);
+            if (!group || !hidden) return;
+
+            const inputs = Array.from(group.querySelectorAll('.otp-digit'));
+            const syncHidden = () => {
+                hidden.value = inputs.map(input => input.value).join('');
+            };
+
+            inputs.forEach((input, index) => {
+                input.addEventListener('input', (event) => {
+                    const value = event.target.value.replace(/\D/g, '').slice(0, 1);
+                    event.target.value = value;
+                    if (value && index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                    syncHidden();
+                });
+
+                input.addEventListener('keydown', (event) => {
+                    if (event.key === 'Backspace' && !input.value && index > 0) {
+                        const prev = inputs[index - 1];
+                        prev.focus();
+                        prev.value = '';
+                        syncHidden();
+                    } else if (event.key === 'ArrowLeft' && index > 0) {
+                        inputs[index - 1].focus();
+                    } else if (event.key === 'ArrowRight' && index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    } else if (event.key === 'Enter') {
+                        event.preventDefault();
+                        handleFinalLogin();
+                    }
+                });
+
+                input.addEventListener('paste', (event) => {
+                    const pasted = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                    if (!pasted) return;
+                    event.preventDefault();
+                    inputs.forEach((box, boxIndex) => {
+                        box.value = pasted[boxIndex] || '';
+                    });
+                    const lastFilled = inputs[Math.min(pasted.length, inputs.length - 1)];
+                    if (lastFilled) lastFilled.focus();
+                    syncHidden();
+                });
+
+                input.addEventListener('focus', () => input.select());
+            });
+
+            hidden.value = '';
+        }
+
         function showLoginStep(step) {
-            dom('stepEmail').style.display = step === 'email' ? 'block' : 'none';
-            dom('stepOTP').style.display = step === 'otp' ? 'block' : 'none';
-            dom('loginError').style.display = 'none';
+            const stepEmail = dom('stepEmail');
+            const stepOTP = dom('stepOTP');
+            const loginError = dom('loginError');
+
+            if (stepEmail) stepEmail.style.display = step === 'email' ? 'block' : 'none';
+            if (stepOTP) stepOTP.style.display = step === 'otp' ? 'block' : 'none';
+            if (loginError) loginError.style.display = 'none';
 
             if (step === 'email') {
                 dom('loginStepTitle').innerText = 'Secure Login';
@@ -1712,6 +1792,8 @@
             } else if (step === 'otp') {
                 dom('loginStepTitle').innerText = 'Verification';
                 dom('loginStepDesc').innerText = 'Check your email for the code.';
+                const firstOtp = dom('loginOTPGroup')?.querySelector('.otp-digit');
+                if (firstOtp) firstOtp.focus();
             }
         }
 
@@ -1727,6 +1809,8 @@
             btn.disabled = true;
             btn.innerText = 'Sending Code...';
 
+            showLoginStep('otp');
+
             try {
                 const res = await fetch(`${API_BASE}/api/auth/send-otp`, {
                     method: 'POST',
@@ -1736,11 +1820,11 @@
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Failed to send OTP');
                 
-                showLoginStep('otp');
                 addNotification('OTP Sent', 'Check your email for the verification code.', 'info');
             } catch (err) {
                 dom('loginError').innerText = err.message;
                 dom('loginError').style.display = 'block';
+                dom('loginStepDesc').innerText = 'Enter the code you received by email.';
             } finally {
                 btn.disabled = false;
                 btn.innerText = 'Next';
