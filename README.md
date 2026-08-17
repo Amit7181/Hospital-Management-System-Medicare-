@@ -56,34 +56,6 @@ Before you begin, ensure you have:
 - MongoDB (local or cloud instance)
 - Git
 
-## 🚀 Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd Hospital-Management-System
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Create environment file**
-   ```bash
-   cp .env.example .env
-   ```
-
-4. **Update `.env` file with your configuration** (see Configuration section)
-
-5. **Seed the database** (optional)
-   ```bash
-   npm run seed
-   ```
-   Or use the batch file:
-   ```bash
-   run-seed.bat
-   ```
 
 ## ⚙️ Configuration
 
@@ -128,13 +100,6 @@ start.bat
 
 The server will start on `http://localhost:3000`
 
-### Access the Application
-
-1. Open your browser
-2. Navigate to `http://localhost:3000`
-3. Register or login with your credentials
-4. Enter the OTP sent to your email
-5. Access the hospital management dashboard
 
 ## 📁 Project Structure
 
@@ -229,20 +194,6 @@ node test_pharmacy.js
 # Test login validation
 node scratch/test_login_validation.js
 ```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the ISC License - see the LICENSE file for details.
 
 ## 📧 Support
 
